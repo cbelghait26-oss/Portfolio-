@@ -531,6 +531,21 @@ footer{padding:42px var(--pad);text-align:center;border-top:1px solid var(--bord
       </div>
     </div>
 
+    <!-- Archimedes' Screw -->
+    <div class="project-card">
+      <div class="project-image">
+        <img src="screw_iso.jpg" alt="Archimedes' Screw Robot" loading="lazy">
+      </div>
+      <div class="project-content">
+        <h3>Archimedes' Screw — Ping Pong Ball Transport Robot</h3>
+        <p>Gravity-powered Archimedes' screw robot built in 24 hours for ME Days Spring 2026. Transports 5 ping pong balls 29 cm horizontally and 22 cm vertically using only a 25 g falling mass — earning the Novelty Award and 2nd place in Efficiency.</p>
+        <div class="project-tags"><span class="tag">Mechanism Design</span><span class="tag">Prototyping</span><span class="tag">24h Challenge</span><span class="tag">Efficiency Optimization</span></div>
+        <div class="project-actions">
+          <a href="#" class="btn" onclick="showProject('archimedes');return false;">View Details</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -898,6 +913,110 @@ footer{padding:42px var(--pad);text-align:center;border-top:1px solid var(--bord
     <div class="pd-card"><h4>Backend / Cloud</h4><p>Firebase Auth · Cloud Firestore · Firestore Security Rules · Firebase CLI · 3-layer sync (Bootstrap / Sync / AutoPush)</p></div>
     <div class="pd-card"><h4>Integrations</h4><p>Spotify Web API (PKCE OAuth2) · RevenueCat · Apple Sign-In · Google Sign-In · Expo Notifications · expo-contacts</p></div>
     <div class="pd-card"><h4>Native / Build</h4><p>Live Activity module (iOS 17) · Smart Location (MapKit) · EAS Build &amp; Submit · Expo Config Plugins · patch-package</p></div>
+  </div>
+
+  <div class="pd-back">
+    <a href="#" class="btn" onclick="hideAllProjects();return false;">← Back to Portfolio</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     DETAIL: ARCHIMEDES' SCREW
+══════════════════════════════════════════ -->
+<div id="project-archimedes" class="project-page">
+  <div class="pd-header">
+    <h1>Archimedes' Screw — Ping Pong Ball Transport Robot</h1>
+    <p>ME Days Spring 2026 · 24-Hour Engineering Challenge · Team Project</p>
+  </div>
+
+  <div class="pd-overview">
+    <h3>Project Overview</h3>
+    <p>As part of the Mechanical Engineering Days Spring 2026 competition, our team had 24 hours to design and build a robot capable of moving ping pong balls from a table to the top of a Tetrix kit box — powered exclusively by gravity acting on a falling mass. Rather than using the full 200 g allowance, we strategically chose a 25 g mass to maximise efficiency. Our Archimedes' screw design — built entirely from paper, cardboard, and Tetrix metal framing — transported 5 ping pong balls through 29 cm of horizontal travel and 22 cm of vertical lift on a single 59 cm mass drop. The design earned the <strong>Novelty Award</strong> and <strong>2nd place in Efficiency</strong>.</p>
+    <div class="pd-pills">
+      <span class="pd-pill">Mechanism Design</span><span class="pd-pill">Archimedes' Screw</span>
+      <span class="pd-pill">Tetrix</span><span class="pd-pill">Paper &amp; Cardboard</span>
+      <span class="pd-pill">Efficiency Optimization</span><span class="pd-pill">Prototyping</span>
+    </div>
+  </div>
+
+  <div class="pd-grid">
+    <div class="pd-card"><h4>Horizontal Displacement</h4><p>29 cm — exceeds the 20 cm minimum requirement</p></div>
+    <div class="pd-card"><h4>Vertical Lift</h4><p>22 cm — exceeds the 16 cm minimum requirement</p></div>
+    <div class="pd-card"><h4>Driving Mass Used</h4><p>25 g out of 200 g allowed — optimised for efficiency</p></div>
+    <div class="pd-card"><h4>Mass Drop Distance</h4><p>59 cm of falling height to drive the full cycle</p></div>
+    <div class="pd-card"><h4>Balls Transported</h4><p>5 ping pong balls (0.002 kg each) per single mass drop</p></div>
+    <div class="pd-card"><h4>System Efficiency</h4><p>≈ 14.9 % — 2nd place in competition efficiency ranking</p></div>
+  </div>
+
+  <span class="pd-label">Design Concept &amp; Mechanism</span>
+  <div class="pd-section">
+    <div class="pd-img-col">
+      <div class="pd-img"><img src="screw_iso.jpg" alt="Archimedes' Screw — Isometric View" loading="lazy"></div>
+    </div>
+    <div class="pd-text">
+      <h2>Why an Archimedes' Screw?</h2>
+      <p>The Archimedes' screw is a helical mechanism historically used to lift water — here adapted to continuously convey ping pong balls along an inclined rotating helix. Its key advantage is that a single continuous rotation simultaneously lifts and advances each ball, requiring minimal mechanical complexity and no precise timing elements.</p>
+      <ul>
+        <li>Helix geometry set to match the diameter of a ping pong ball, creating a continuous <strong>pocket-and-advance</strong> action with each turn.</li>
+        <li>The screw is inclined to achieve both the required horizontal and vertical displacement in a single pass.</li>
+        <li>Balls are loaded by hand at the entry point; once the mass is released the screw rotates autonomously and delivers each ball to the elevated exit platform.</li>
+        <li>The gentle cradle motion keeps the balls <strong>fully in control</strong> at all times — no projectile risk, satisfying competition rule 7.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pd-label">Construction &amp; Materials</span>
+  <div class="pd-section rev">
+    <div class="pd-img-col">
+      <div class="pd-img"><img src="screw_front.jpg" alt="Archimedes' Screw — Front View" loading="lazy"></div>
+      <div class="pd-img"><img src="screw_side.jpg" alt="Archimedes' Screw — Side View" loading="lazy"></div>
+    </div>
+    <div class="pd-text">
+      <h2>Materials &amp; Fabrication</h2>
+      <p>The competition restricted fabrication to scissors and knives with paper, cardboard, string, and tape — no machining, laser cutting, or 3D printing. Every structural and functional component was hand-cut and assembled within the 24-hour window.</p>
+      <ul>
+        <li><strong>Screw helix</strong> — formed from strips of cardboard wound and glued into a helical ramp around a central cardboard-tube axle, achieving the required pocket spacing for a 40 mm ping pong ball.</li>
+        <li><strong>Structural frame</strong> — Tetrix aluminium channel and beams provide the rigid mounting points, keeping the screw aligned and the drive shaft concentric throughout the operating cycle.</li>
+        <li><strong>Drive linkage</strong> — string and pulleys translate the descending 25 g mass into rotational motion at the screw axle, with the pulley ratio tuned to match ball-advance rate to the fall speed.</li>
+        <li><strong>Exit platform</strong> — cardboard ramp and backstop at the elevated end to catch and hold each ball as it exits the screw.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pd-label">CAD Model</span>
+  <div class="pd-section">
+    <div class="pd-img-col">
+      <div class="pd-img"><img src="screw_cad.png" alt="Archimedes' Screw — CAD Model" loading="lazy"></div>
+    </div>
+    <div class="pd-text">
+      <h2>CAD Design &amp; Validation</h2>
+      <p>A labelled CAD model was produced to communicate the mechanism geometry and validate the key dimensional constraints before physical construction. The model covers all three principal views — front, side, and isometric — with annotated component callouts.</p>
+      <ul>
+        <li>Screw pitch and helix diameter sized to the ping pong ball geometry (40 mm diameter) to ensure reliable pocket formation.</li>
+        <li>Overall incline angle optimised to achieve ≥ 22 cm vertical rise over ≤ 29 cm horizontal run within the Tetrix frame envelope.</li>
+        <li>Drive string routing and pulley positions laid out to avoid binding and maintain constant torque input across the full 59 cm mass drop.</li>
+        <li>CAD confirmed that all components remained within the single-kit Tetrix parts count.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pd-label">Efficiency &amp; Results</span>
+  <div class="pd-section rev">
+    <div class="pd-img-col">
+      <div class="pd-img"><img src="screw_front.jpg" alt="Competition results" loading="lazy"></div>
+    </div>
+    <div class="pd-text">
+      <h2>Performance &amp; Competition Outcome</h2>
+      <p>Efficiency is defined as the ratio of energy gained by the ping pong balls to the energy expended by the falling mass. By deliberately using only 25 g instead of the 200 g maximum, the cost term was kept small while the benefit (5 balls lifted 22 cm each) remained high.</p>
+      <ul>
+        <li><strong>Energy input (cost)</strong> — 0.025 kg × 9.81 m/s² × 0.59 m = <strong>0.145 J</strong></li>
+        <li><strong>Energy output (benefit)</strong> — 5 × 0.002 kg × 9.81 m/s² × 0.22 m = <strong>0.0216 J</strong></li>
+        <li><strong>System efficiency</strong> — 0.0216 / 0.145 ≈ <strong>14.9 %</strong></li>
+        <li>Awarded <strong>Novelty Award</strong> for the unique application of an Archimedes' screw to the problem.</li>
+        <li>Ranked <strong>2nd in the Efficiency category</strong> across all competing teams.</li>
+      </ul>
+    </div>
   </div>
 
   <div class="pd-back">
