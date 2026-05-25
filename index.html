@@ -114,7 +114,10 @@ section{scroll-margin-top:calc(var(--header-h) + 18px);}
 .skill-item i{font-size:1.6rem;color:var(--accent);margin-bottom:10px;}.skill-item h3{font-size:1rem;color:var(--text);margin-bottom:4px;}.skill-item p{font-size:.9rem;color:var(--text-muted);}
 
 /* ══ Projects Grid ══ */
-.projects-grid{max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;}
+.projects-group{max-width:var(--container);margin:0 auto 48px;}
+.projects-group-title{font-size:1.15rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:10px;}
+.projects-group-title i{font-size:1rem;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;}
 .project-card{background:var(--card-bg);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:var(--theme-transition);display:flex;flex-direction:column;}
 .project-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px var(--shadow);border-color:var(--accent);}
 
@@ -466,87 +469,100 @@ footer{padding:42px var(--pad);text-align:center;border-top:1px solid var(--bord
     <h2 class="section-title">Projects</h2>
     <p class="section-subtitle">Engineering solutions with practical applications</p>
   </div>
-  <div class="projects-grid">
+  <!-- ── Mechanical ── -->
+  <div class="projects-group">
+    <div class="projects-group-title"><i class="fas fa-cogs"></i> Mechanical</div>
+    <div class="projects-grid">
 
-    <!-- Cryogenics -->
-    <div class="project-card">
-      <div class="project-image" style="background:var(--secondary)">
-        <img src="assets/IMG_1421.jpg" alt="Cryogenic System" loading="lazy" style="object-fit:contain;object-position:center center">
-      </div>
-      <div class="project-content">
-        <h3>Closed-Cycle Cryogenic System</h3>
-        <p>Helium-based cryocooler reaching sub-4K temperatures with custom thermal links and vibration isolation for spectroscopic research at Concordia University.</p>
-        <div class="project-tags"><span class="tag">Thermal Systems</span><span class="tag">Research</span><span class="tag">Prototyping</span></div>
-        <div class="project-actions">
-          <a href="#" class="btn" onclick="showProject('cryogenics');return false;">View Details</a>
-          <a href="Design and Developpment of a Closed-Cycle cryogenic system.pdf" target="_blank" class="btn btn-outline" rel="noreferrer">Documentation</a>
+      <!-- Cryogenics -->
+      <div class="project-card">
+        <div class="project-image" style="background:var(--secondary)">
+          <img src="assets/IMG_1421.jpg" alt="Cryogenic System" loading="lazy" style="object-fit:contain;object-position:center center">
+        </div>
+        <div class="project-content">
+          <h3>Closed-Cycle Cryogenic System</h3>
+          <p>Helium-based cryocooler reaching sub-4K temperatures with custom thermal links and vibration isolation for spectroscopic research at Concordia University.</p>
+          <div class="project-tags"><span class="tag">Thermal Systems</span><span class="tag">Research</span><span class="tag">Prototyping</span></div>
+          <div class="project-actions">
+            <a href="#" class="btn" onclick="showProject('cryogenics');return false;">View Details</a>
+            <a href="Design and Developpment of a Closed-Cycle cryogenic system.pdf" target="_blank" class="btn btn-outline" rel="noreferrer">Documentation</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Carbon Fiber -->
-    <div class="project-card">
-      <div class="project-image" style="background:var(--secondary)">
-        <img src="assets/Goat car.jpg" alt="Carbon Fiber Research" loading="lazy" style="object-fit:contain;object-position:center center">
-      </div>
-      <div class="project-content">
-        <h3>Composite Joining Methods</h3>
-        <p>R&amp;D on advanced bonding techniques between carbon fiber and aluminum for Formula electric car aerodynamic surfaces.</p>
-        <div class="project-tags"><span class="tag">Materials</span><span class="tag">Composites</span><span class="tag">R&amp;D</span></div>
-        <div class="project-actions">
-          <a href="#" class="btn" onclick="showProject('carbonfiber');return false;">View Details</a>
+      <!-- Carbon Fiber -->
+      <div class="project-card">
+        <div class="project-image" style="background:var(--secondary)">
+          <img src="assets/Goat car.jpg" alt="Carbon Fiber Research" loading="lazy" style="object-fit:contain;object-position:center center">
+        </div>
+        <div class="project-content">
+          <h3>Composite Joining Methods</h3>
+          <p>R&amp;D on advanced bonding techniques between carbon fiber and aluminum for Formula electric car aerodynamic surfaces.</p>
+          <div class="project-tags"><span class="tag">Materials</span><span class="tag">Composites</span><span class="tag">R&amp;D</span></div>
+          <div class="project-actions">
+            <a href="#" class="btn" onclick="showProject('carbonfiber');return false;">View Details</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- FinSight -->
-    <div class="project-card">
-      <div class="project-image" style="background:var(--secondary)">
-        <img src="assets/Screenshot 2025-11-07 213508.png" alt="FinSight" loading="lazy" style="object-fit:contain;object-position:center center">
-      </div>
-      <div class="project-content">
-        <h3>FinSight — Financial Analytics Platform</h3>
-        <p>AI-powered financial platform built in 36 hours at the Polytechnique Montréal &amp; AWS Datathon — document analysis, portfolio impact visualization, and risk forecasting.</p>
-        <div class="project-tags"><span class="tag">Python</span><span class="tag">ML</span><span class="tag">API Integration</span></div>
-        <div class="project-actions">
-          <a href="#" class="btn" onclick="showProject('finsight');return false;">View Details</a>
+      <!-- Archimedes' Screw -->
+      <div class="project-card">
+        <div class="project-image">
+          <img src="assets/screw_iso.png" alt="Archimedes' Screw Robot" loading="lazy" style="object-position:center 55%">
+        </div>
+        <div class="project-content">
+          <h3>Archimedes' Screw — Ping Pong Ball Transport Robot</h3>
+          <p>Gravity-powered Archimedes' screw robot built in 24 hours for ME Days Spring 2026. Transports 5 ping pong balls 29 cm horizontally and 22 cm vertically using only a 25 g falling mass — earning the Novelty Award.</p>
+          <div class="project-tags"><span class="tag">Mechanical Design</span><span class="tag">CAD Modelling</span><span class="tag">Rapid Prototyping</span><span class="tag">Systems Thinking</span></div>
+          <div class="project-actions">
+            <a href="#" class="btn" onclick="showProject('archimedes');return false;">View Details</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Flusso -->
-    <div class="project-card">
-      <div class="project-image flusso-preview">
-        <div class="phone-thumb"><img src="assets/flusso_dashboard.png" alt="Dashboard" loading="lazy"></div>
-        <div class="phone-thumb"><img src="assets/flusso_focus.png" alt="Focus Zone" loading="lazy"></div>
-        <div class="phone-thumb"><img src="assets/flusso_tasks.png" alt="Tasks" loading="lazy"></div>
-      </div>
-      <div class="project-content">
-        <h3>Flusso — iOS Productivity App</h3>
-        <p>Flusso is a solo-built iOS productivity app that combines focus sessions, task and objective management, training plans, a unified calendar and a complete social branch. Built with React Native, TypeScript, and Swift, it features custom native modules, real-time cloud sync, and more.</p>
-        <div class="project-tags"><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">iOS/Swift</span></div>
-        <div class="project-actions">
-          <a href="#" class="btn" onclick="showProject('flusso');return false;">View Details</a>
-        </div>
-      </div>
     </div>
-
-    <!-- Archimedes' Screw -->
-    <div class="project-card">
-      <div class="project-image">
-        <img src="assets/screw_iso.png" alt="Archimedes' Screw Robot" loading="lazy" style="object-position:center 55%">
-      </div>
-      <div class="project-content">
-        <h3>Archimedes' Screw — Ping Pong Ball Transport Robot</h3>
-        <p>Gravity-powered Archimedes' screw robot built in 24 hours for ME Days Spring 2026. Transports 5 ping pong balls 29 cm horizontally and 22 cm vertically using only a 25 g falling mass — earning the Novelty Award.</p>
-        <div class="project-tags"><span class="tag">Mechanical Design</span><span class="tag">CAD Modelling</span><span class="tag">Rapid Prototyping</span><span class="tag">Systems Thinking</span></div>
-        <div class="project-actions">
-          <a href="#" class="btn" onclick="showProject('archimedes');return false;">View Details</a>
-        </div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- ── Software ── -->
+  <div class="projects-group">
+    <div class="projects-group-title"><i class="fas fa-code"></i> Software</div>
+    <div class="projects-grid">
+
+      <!-- FinSight -->
+      <div class="project-card">
+        <div class="project-image" style="background:var(--secondary)">
+          <img src="assets/Screenshot 2025-11-07 213508.png" alt="FinSight" loading="lazy" style="object-fit:contain;object-position:center center">
+        </div>
+        <div class="project-content">
+          <h3>FinSight — Financial Analytics Platform</h3>
+          <p>AI-powered financial platform built in 36 hours at the Polytechnique Montréal &amp; AWS Datathon — document analysis, portfolio impact visualization, and risk forecasting.</p>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">ML</span><span class="tag">API Integration</span></div>
+          <div class="project-actions">
+            <a href="#" class="btn" onclick="showProject('finsight');return false;">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flusso -->
+      <div class="project-card">
+        <div class="project-image flusso-preview">
+          <div class="phone-thumb"><img src="assets/flusso_dashboard.png" alt="Dashboard" loading="lazy"></div>
+          <div class="phone-thumb"><img src="assets/flusso_focus.png" alt="Focus Zone" loading="lazy"></div>
+          <div class="phone-thumb"><img src="assets/flusso_tasks.png" alt="Tasks" loading="lazy"></div>
+        </div>
+        <div class="project-content">
+          <h3>Flusso — iOS Productivity App</h3>
+          <p>Flusso is a solo-built iOS productivity app that combines focus sessions, task and objective management, training plans, a unified calendar and a complete social branch. Built with React Native, TypeScript, and Swift, it features custom native modules, real-time cloud sync, and more.</p>
+          <div class="project-tags"><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">iOS/Swift</span></div>
+          <div class="project-actions">
+            <a href="#" class="btn" onclick="showProject('flusso');return false;">View Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
 </section>
 
 
