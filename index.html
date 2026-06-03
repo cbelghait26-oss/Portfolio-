@@ -436,7 +436,7 @@ footer{padding:42px var(--pad);text-align:center;border-top:1px solid var(--bord
       <a href="#projects" class="menu-item"><i class="fas fa-project-diagram"></i><span>Engineering Projects</span></a>
       <a href="#resume" class="menu-item"><i class="fas fa-file-alt"></i><span>Resume &amp; Skills</span></a>
       <a href="#contact" class="menu-item"><i class="fas fa-envelope"></i><span>Contact Me</span></a>
-      <a href="Chakib Belghait - Résumé.pdf" target="_blank" class="menu-item" rel="noreferrer"><i class="fas fa-download"></i><span>Download Resume</span></a>
+      <a href="Resume.pdf" target="_blank" class="menu-item" rel="noreferrer"><i class="fas fa-download"></i><span>Download Resume</span></a>
     </div>
   </div>
 </section>
@@ -556,6 +556,22 @@ footer{padding:42px var(--pad);text-align:center;border-top:1px solid var(--bord
           <div class="project-tags"><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">iOS/Swift</span></div>
           <div class="project-actions">
             <a href="#" class="btn" onclick="showProject('flusso');return false;">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toyota Innovation Challenge -->
+      <div class="project-card">
+        <div class="project-image">
+          <img src="assets/arm.png" alt="Dobot Magician arm" loading="lazy">
+        </div>
+        <div class="project-content">
+          <h3>Toyota Innovation Challenge — Collaborative Pick-and-Place Robot</h3>
+          <p>Built a cageless human-robot collaborative system for TMMC using a Dobot Magician arm, overhead computer vision, camera-to-robot homography calibration, real-time gesture safety controls, and active hand-avoidance. Awarded <strong>Honorable Mention — Safety, Design &amp; Innovation</strong>.</p>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Robotics</span><span class="tag">Computer Vision</span></div>
+          <div class="project-actions">
+            <a href="#" class="btn" onclick="showProject('toyota');return false;">View Details</a>
+            <a href="https://devpost.com/software/toyotainnovationchallenge2026" target="_blank" class="btn btn-outline" rel="noreferrer"><i class="fas fa-file-alt"></i> Devpost</a>
           </div>
         </div>
       </div>
@@ -1040,6 +1056,123 @@ footer{padding:42px var(--pad);text-align:center;border-top:1px solid var(--bord
 </div>
 
 
+<!-- ══════════════════════════════════════════
+     DETAIL: TOYOTA INNOVATION CHALLENGE
+══════════════════════════════════════════ -->
+<div id="project-toyota" class="project-page">
+  <div class="pd-header">
+    <h1>Toyota Innovation Challenge — Collaborative Pick-and-Place Robot</h1>
+    <p>University of Waterloo Engineering Ideas Clinic × Toyota Motor Manufacturing Canada (TMMC) · 2026 · <strong>Honorable Mention — Safety, Design &amp; Innovation</strong></p>
+  </div>
+
+  <div class="pd-overview">
+    <h3>Project Overview</h3>
+    <p>TMMC challenged teams to prototype a safer model of human-robot collaboration: a Dobot Magician desktop arm sharing a workspace with a human worker — no safety cage. Built over two days, our system delivers two safety features: <strong>gesture-based robot pause/resume</strong> (peace sign to stop, thumb out to resume) and <strong>active hand avoidance</strong> — the arm dynamically moves away from an approaching hand using real-time position, velocity, and predicted trajectory data. Awarded <strong>Honorable Mention — Safety, Design &amp; Innovation</strong>.</p>
+    <div class="pd-pills">
+      <span class="pd-pill">Python 3</span><span class="pd-pill">OpenCV</span>
+      <span class="pd-pill">MediaPipe</span><span class="pd-pill">NumPy</span>
+      <span class="pd-pill">Dobot Magician</span><span class="pd-pill">Threading</span>
+      <span class="pd-pill">Homography</span><span class="pd-pill">pygame</span>
+    </div>
+  </div>
+
+  <div class="pd-grid">
+    <div class="pd-card"><h4>Team</h4><p>Julian Chen, Presley Prince, Chakib Belghait, Baran Mangoli, Ralph Kalunga</p></div>
+    <div class="pd-card"><h4>Hardware</h4><p>Dobot Magician arm · Orbbec overhead camera</p></div>
+    <div class="pd-card"><h4>Safety Trigger</h4><p>Peace Sign → immediate e-stop (2 consecutive frames)</p></div>
+    <div class="pd-card"><h4>Resume Trigger</h4><p>Thumb Out → 10-frame confirm + 3-second audio-cued delay</p></div>
+    <div class="pd-card"><h4>Detection Stability</h4><p>60 consecutive frames (~2 s) before committing to object positions</p></div>
+    <div class="pd-card"><h4>Award</h4><p>Honorable Mention — Safety, Design &amp; Innovation</p></div>
+  </div>
+
+  <span class="pd-label">Camera Calibration &amp; Spatial Mapping</span>
+  <div class="pd-section">
+    <div class="pd-img-col">
+      <div class="pd-img" style="background:linear-gradient(135deg,#0a192f,#112240);display:flex;align-items:center;justify-content:center;min-height:220px;">
+        <i class="fas fa-camera" style="font-size:4rem;color:var(--accent);opacity:.6;"></i>
+      </div>
+    </div>
+    <div class="pd-text">
+      <h2>Calibration Pipeline</h2>
+      <p>Two-stage calibration pipeline translates raw camera pixels into robot coordinate space (millimetres) with high accuracy.</p>
+      <ul>
+        <li><strong>Intrinsic calibration</strong> — ArUco 4×4 GridBoard with sub-pixel corner refinement (<code>CORNER_REFINE_SUBPIX</code>); 40+ frames at varying angles and distances; outlier removal; camera matrix and distortion coefficients saved to <code>camera_params.npz</code>.</li>
+        <li><strong>Homography mapping</strong> — robot moves to 12 known positions; operator marks each point with a red marker; camera detects centroids via HSV segmentation; <code>cv2.findHomography()</code> computes the 3×3 transform saved as <code>HomographyMatrix.npy</code>.</li>
+        <li>Any pixel (u, v) in the camera frame can be converted to robot X/Y in mm — robust to camera tilt and lens distortion without a full extrinsic calibration setup.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pd-label">Integrated Pick-and-Place Controller</span>
+  <div class="pd-section rev">
+    <div class="pd-img-col">
+      <div class="pd-img"><img src="assets/arm.png" alt="Dobot Magician arm on workspace" loading="lazy"></div>
+    </div>
+    <div class="pd-text">
+      <h2>Three-Phase State Machine</h2>
+      <p>The main controller (<code>pickCVBlock.py</code>) runs a three-phase loop that autonomously detects objects and executes pick-and-place sequences.</p>
+      <ul>
+        <li><strong>Phase 1 — Drop zone scan:</strong> Hough Circle Transform on blurred grayscale frames detects circular metallic plates; positions locked after 60 consecutive stable frames.</li>
+        <li><strong>Phase 2 — Target scan:</strong> HSV red segmentation + morphological closing + contour area filtering locates red velcro blocks; same 60-frame stability lock-in prevents acting on transient detections.</li>
+        <li><strong>Phase 3 — Execution:</strong> batched pick-and-place sequences via <code>guarded_robot_call()</code> wrappers — if an e-stop interrupts mid-move, the wrapper waits for Thumb Out and retries the interrupted command rather than skipping it.</li>
+        <li>Robot Python wrapper (<code>dobotArm.py</code>) auto-detects COM port, homes on startup, and caps speed/acceleration at 50% for safety.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pd-label">Real-Time Safety System — Feature 1</span>
+  <div class="pd-section">
+    <div class="pd-img-col">
+      <div class="pd-img"><img src="assets/toyota_peace_sign.png" alt="Peace sign detected — robot paused" loading="lazy"></div>
+      <div class="pd-img"><img src="assets/toyota_thumb_out.png" alt="Thumb out detected — robot resuming" loading="lazy"></div>
+    </div>
+    <div class="pd-text">
+      <h2>Gesture-Driven Safety Layer</h2>
+      <p>A decoupled background thread monitors hand gestures independently of the robot execution loop, ensuring a slow robot move can never delay safety detection. MediaPipe skeleton overlay is drawn live on the camera feed for transparency.</p>
+      <ul>
+        <li><strong>MediaPipe</strong> detects 21 hand keypoints per frame; custom rotation-tolerant finger extension tests use joint angle math and wrist-normalised distances — reliable at varying camera distances.</li>
+        <li><strong>Emergency stop</strong> — Peace Sign (index + middle extended) triggers immediate software e-stop after 2 consecutive frames: calls <code>SetQueuedCmdForceStopExec</code> and clears the Dobot queue. Status shown on screen as <em>"Robot paused"</em>.</li>
+        <li><strong>Resume</strong> — Thumb Out requires 10 consecutive confirmed frames (strict geometry: thumb up + all four fingers folded), then plays an audio warning via <code>pygame</code> and waits a <strong>3-second countdown</strong> before motion resumes.</li>
+        <li>Configurable <code>RELEASE_END_EFFECTOR_ON_ESTOP</code> flag controls whether the gripper drops its payload on e-stop.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pd-label">Active Hand Avoidance — Feature 2</span>
+  <div class="pd-section rev">
+    <div class="pd-img-col">
+      <div class="pd-img"><img src="assets/arm.png" alt="Dobot arm active avoidance" loading="lazy"></div>
+    </div>
+    <div class="pd-text">
+      <h2>Dynamic Hand Avoidance</h2>
+      <p>Beyond gesture commands, the robot actively steers away from a worker's hand in real time — a second independent safety layer that requires no deliberate gesture from the user.</p>
+      <ul>
+        <li>Camera feed tracks hand position via <strong>MediaPipe</strong>; pixel coordinates converted to robot space using the same homography matrix as the pick-and-place pipeline.</li>
+        <li>Hand <strong>velocity</strong> and <strong>predicted next-frame position</strong> are computed each frame so the avoidance reacts to trajectory, not just current location.</li>
+        <li>Dobot issues a repulsive move command away from the predicted hand position, keeping the end-effector outside a configurable proximity radius.</li>
+        <li>System works with inherent camera and prediction delay — designed as a supplementary layer alongside gesture e-stop, not a replacement.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pd-label">Stack Summary</span>
+  <div class="pd-grid">
+    <div class="pd-card"><h4>Computer Vision</h4><p>OpenCV — ArUco, HSV segmentation, Hough Circles, Homography, undistortion</p></div>
+    <div class="pd-card"><h4>Hand Tracking</h4><p>MediaPipe — 21-keypoint detection, custom rotation-tolerant gesture classifier</p></div>
+    <div class="pd-card"><h4>Robot SDK</h4><p>Dobot Magician DLL (<code>DobotDllType</code>) — Joint Space PTP mode for path reliability</p></div>
+    <div class="pd-card"><h4>Concurrency</h4><p>Python <code>threading</code> — decoupled background hand monitor + thread-safe camera locks</p></div>
+  </div>
+
+  <div class="pd-back">
+    <a href="https://devpost.com/software/toyotainnovationchallenge2026" target="_blank" class="btn" rel="noreferrer"><i class="fas fa-file-alt"></i> Devpost</a>
+    &nbsp;
+    <a href="https://github.com/JulianwChen/Toyota_Innovation_Challenge_2026" target="_blank" class="btn btn-outline" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+    &nbsp;
+    <a href="#" class="btn btn-outline" onclick="hideAllProjects();return false;">← Back to Portfolio</a>
+  </div>
+</div>
+
+
 <!-- ══ RESUME ══ -->
 <section id="resume">
   <div class="section-header">
@@ -1050,7 +1183,7 @@ footer{padding:42px var(--pad);text-align:center;border-top:1px solid var(--bord
     <div class="resume-preview">
       <h3>View My Resume</h3>
       <p>Download my complete resume to see detailed information about my education, projects, and technical skills in mechanical engineering.</p>
-      <a href="Chakib Belghait - Résumé.pdf" target="_blank" class="btn" rel="noreferrer"><i class="fas fa-download"></i> Download Resume</a>
+      <a href="Resume.pdf" target="_blank" class="btn" rel="noreferrer"><i class="fas fa-download"></i> Download Resume</a>
     </div>
   </div>
 </section>
